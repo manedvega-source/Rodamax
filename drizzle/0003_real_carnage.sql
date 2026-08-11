@@ -1,0 +1,1 @@
+ALTER TABLE `users` ADD `status` enum('approved','pending','blocked') DEFAULT 'pending' NOT NULL;

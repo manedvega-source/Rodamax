@@ -1,0 +1,185 @@
+# ibrist - Project TODO
+
+- [x] Diseño del esquema de base de datos (usuarios, registros del sistema, actividad)
+- [x] Aplicar migraciones SQL
+- [x] Implementar helpers de base de datos (queries para registros y actividad)
+- [x] Implementar routers tRPC (gestión de registros, actividad del sistema)
+- [x] Configurar tipografía y paleta de colores elegante (Inter font, tema claro refinado)
+- [x] Implementar página de inicio con acceso a secciones principales
+- [x] Implementar DashboardLayout con navegación lateral
+- [x] Página Dashboard principal con métricas y resumen
+- [x] Página de gestión de registros del sistema (CRUD)
+- [x] Página de actividad reciente del sistema
+- [x] Página de configuración/perfil del usuario
+- [x] Integración completa con Manus OAuth (login/logout)
+- [x] Escribir tests unitarios
+- [x] Verificación visual de todas las páginas
+- [x] Esquema DB: tablas bancos, categorías ingreso, categorías egreso, tipos de cobro, ingresos, egresos
+- [x] Migración SQL para tablas de flujo financiero
+- [x] Backend: routers tRPC para catálogos (CRUD bancos, categorías, tipos cobro)
+- [x] Backend: routers tRPC para ingresos (crear, listar, eliminar)
+- [x] Backend: routers tRPC para egresos (crear, listar, eliminar)
+- [x] Backend: router dashboard financiero (resumen mensual, saldos por banco, últimos movimientos)
+- [x] Frontend: página Flujo Dashboard con métricas y tablas
+- [x] Frontend: página Ingresos con formulario y tabla de registros
+- [x] Frontend: página Egresos con formulario y tabla de registros
+- [x] Frontend: página Catálogos para gestionar bancos, categorías y tipos de cobro
+- [x] Frontend: página Reportes
+- [x] Integrar navegación del flujo en el sidebar del dashboard
+- [x] Tests unitarios para routers de flujo financiero
+- [x] Backend: endpoint de reportes filtrados (por fecha, tipo, categorías, bancos)
+- [x] Backend: mutación para editar ingresos y egresos existentes
+- [x] Frontend: página Reportes con filtro de fecha (mes, semana, intervalo)
+- [x] Frontend: filtro dinámico tipo ingreso/egreso con categorías múltiples
+- [x] Frontend: filtro de bancos (todos por defecto)
+- [x] Frontend: tarjetas de resumen dinámicas según filtros
+- [x] Frontend: listado de movimientos (máx 3 visibles) con edición y eliminación inline
+- [x] Tests para los nuevos endpoints de reportes y edición
+- [x] Reportes: bancos autoseleccionados por defecto al cargar la página
+- [x] Reportes: botón de exportación a CSV después de aplicar filtros
+- [x] Subir logo Brist y usarlo en toda la app (sidebar, home, login)
+- [x] Rediseñar página de inicio minimalista con colores suaves del logo
+- [x] Actualizar paleta de colores a tonos azul/turquesa suaves
+- [x] Quitar del menú: Panel Principal, Registros, Actividad
+- [x] Redirigir al flujo de movimientos (cashflow) después de login
+- [x] DB: agregar campo status (approved/pending/blocked) a tabla users
+- [x] Backend: middleware que bloquee acceso a usuarios no aprobados
+- [x] Backend: endpoints de gestión de usuarios (listar, aprobar, bloquear, eliminar) solo admin
+- [x] Backend: restringir endpoint de reportes solo a admin
+- [x] Frontend: panel de administración de usuarios (solo admin)
+- [x] Frontend: restringir acceso a Reportes solo para admin
+- [x] Frontend: pantalla de "acceso pendiente" para usuarios no aprobados
+- [x] Restringir Catálogos solo para admin (backend y frontend)
+- [x] Agregar botón para cambiar rol de usuario en panel de Usuarios
+- [x] DB: tabla clientes (nombre, teléfono, email, dirección, notas)
+- [x] DB: tabla equipos (tipo, modelo, serial, color, contraseña, estado físico, clienteId)
+- [x] DB: tabla órdenes de servicio (folio auto, fecha ingreso, clienteId, equipoId, falla, estado, notas)
+- [x] DB: tabla partidas de orden (ordenId, concepto, cantidad, precio unitario)
+- [x] DB: tabla pagos de orden (ordenId, monto, fecha, bancoId, método)
+- [x] DB: catálogo de estados de orden (editable por admin, default: Equipo recibido)
+- [x] DB: catálogo de tipos de equipo
+- [x] DB: catálogo de fallas comunes
+- [x] Backend: CRUD clientes con búsqueda rápida
+- [x] Backend: CRUD equipos vinculados a cliente
+- [x] Backend: CRUD órdenes con folio automático
+- [x] Backend: CRUD partidas de orden
+- [x] Backend: registro de pagos con auto-creación de ingreso en flujo financiero
+- [x] Frontend: página de Clientes (lista, crear, buscar)
+- [x] Frontend: página de Órdenes de Servicio (lista, crear con cliente inline)
+- [x] Frontend: detalle de orden con partidas y pagos
+- [x] Frontend: creación rápida de cliente desde formulario de orden
+- [x] Navegación: Órdenes y Clientes visibles para técnicos, Catálogos solo admin
+- [ ] Dashboard: mostrar órdenes pendientes y del día (pendiente para siguiente iteración)
+- [x] DB: tabla modelos de equipo vinculados a tipo (con seed de modelos Apple)
+- [x] DB: tabla servicios con precio
+- [x] DB: tabla productos con precio
+- [x] Backend: CRUD modelos de equipo por tipo
+- [x] Backend: CRUD servicios y productos
+- [x] Frontend: sección Catálogos de Servicio (tipos, modelos, servicios, productos) solo admin
+- [x] Frontend: en creación de orden, tipo "Otro" abre campo dinámico sub-tipo
+- [x] Frontend: modelos se cargan dinámicamente según tipo seleccionado con opción "Otro"
+- [x] Frontend: partidas vinculadas a catálogos (servicio o producto) con selector dinámico
+- [x] Frontend: primera partida abierta por default, botón agregar/quitar partidas
+- [x] DB: crear catálogo de calidades (Original, Premium)
+- [x] DB: crear catálogo de nombres de servicio (Reemplazo de display, Reemplazo de batería)
+- [x] DB: reestructurar catalog_services con FK a tipo equipo, modelo, calidad y nombre servicio
+- [x] Backend: CRUD calidades y nombres de servicio
+- [x] Backend: CRUD catalog_services reestructurado con filtro por tipo+modelo
+- [x] Frontend: actualizar sección Catálogos de Servicio con nueva estructura
+- [x] Frontend: actualizar partidas en órdenes con orden: cantidad, servicio, descripción, calidad, precio
+- [x] Fix: mostrar modelo en listado de catálogo de servicios
+- [x] Agregar edición de servicios existentes en catálogo
+- [x] Backend: endpoint para generar todas las combinaciones (servicios × calidades × tipos × modelos) con precio 0
+- [x] Backend/Frontend: exportar catálogo de servicios a CSV
+- [x] Backend/Frontend: importar CSV con opción "solo actualizar existentes" o "importar sin actualizar"
+- [x] Frontend: reestructurar partidas en nueva orden: tipo → servicio/producto → calidad (default Premium) → precio
+- [x] Frontend: reestructurar partidas en nueva orden: tipo → servicio/producto → calidad (default Premium) → precio
+- [x] Edición de clientes desde listado y detalle de orden
+- [x] Listado de órdenes compacto con montos: total, pagado, pendiente
+- [x] Actualización opcional de precio en catálogo al modificar partida
+- [x] Edición completa de orden de servicio (falla, notas, partidas)
+- [x] Opción de actualizar precio en catálogo al crear orden (cuando se modifica el precio de una partida)
+- [x] Opción de actualizar precio en catálogo al crear orden (cuando se modifica el precio de una partida)
+- [x] DB: crear tabla catalog_diagnostics (tipo_equipo + precio)
+- [x] DB: reestructurar catalog_products con catálogo de nombres de producto editable
+- [x] Backend: CRUD diagnósticos y productos reestructurados
+- [x] Frontend: actualizar catálogos con tabs de Diagnóstico y Productos
+- [x] Frontend: agregar opción "Diagnóstico" al selector de partidas en órdenes
+- [x] Generar combinaciones de diagnóstico (todos los tipos de equipo con precio $0)
+- [x] Simplificar catálogo de productos: un solo formulario (nombre directo + descripción + precio opcional)
+- [x] En orden, selector de producto mostrar nombre + precio combinado
+- [x] Edición de partidas en orden existente: usar selectores desplegables como en creación
+
+## Venta de Mostrador
+- [x] DB: tablas stock_products, stock_categories, suppliers, counter_sales, counter_sale_items, counter_sale_payments
+- [x] Backend: CRUD catálogo stock con exportar/importar CSV
+- [x] Backend: crear venta de mostrador con partidas y pago ligado a ingresos
+- [x] Frontend: catálogo de stock (admin) con exportar/importar
+- [x] Frontend: página de ventas con listado, nueva venta y registro de pago
+- [x] Navegación: agregar Ventas al menú lateral
+- [x] Ventas: ligar venta a un cliente (buscador como en órdenes)
+- [x] Ventas: buscar productos con campo de búsqueda/autocompletado en partidas
+- [x] Fix: exportar stock con BOM UTF-8 y nombres de categoría/proveedor en vez de IDs
+- [x] Fix: exportar stock con BOM UTF-8 y nombres de categoría/proveedor en vez de IDs
+
+## Roles, Tickets y Mejoras de Órdenes
+- [x] DB: agregar roles mostrador/técnico, tabla order_tickets, campos warranty/noRepair en órdenes
+- [x] Backend: procedures por rol (mostrador, técnico), routers tickets/garantía/noRepair
+- [x] Frontend: tab Estados en Cat. Servicio
+- [x] Frontend: bitácora/tickets en detalle de orden
+- [x] Frontend: botón garantía (reabrir orden) y marcar sin reparación
+- [x] Frontend: navegación por rol (mostrador ve más, técnico solo órdenes activas)
+- [x] Estados: agregar campo de orden/posición para definir secuencia
+- [x] Estados: "Equipo recibido" como default al crear orden y protegido (no se puede borrar)
+- [x] Técnico no ve órdenes con estado Entregado
+- [x] Garantías llevan folio GA- en vez de OS-
+- [x] Solo admin puede eliminar órdenes de servicio
+- [x] Quitar botones de generar combinaciones en catálogos
+- [x] Volver a poner botón generar combinaciones y agregar vaciar catálogo (solo admin, con confirmación)
+- [x] Volver a poner botón generar combinaciones y agregar vaciar catálogo (solo admin, con confirmación)
+- [x] Generar PDF de orden de servicio con logo, datos del negocio, firma y términos y condiciones
+- [x] Generar PDF de orden de servicio con logo, datos del negocio, firma y términos y condiciones
+- [x] Justificar texto de términos, última línea en negrita, botón imprimir arriba
+- [x] Recibo de venta PDF para ventas de mostrador con botón en listado
+- [x] Restricción de fecha: usuario/mostrador solo puede poner fecha máximo 3 días antes
+- [x] Evidencia fotográfica opcional en órdenes de servicio
+- [x] Campo "Cómo se enteró de nosotros" en clientes
+- [x] Primera etapa: agregar medio de contacto obligatorio y validar teléfono en todas las altas de cliente
+- [x] Primera etapa: agregar plazo global, fecha estimada y cálculo de días hábiles a órdenes de servicio
+- [x] Primera etapa: aplicar reglas de partidas (producto requiere servicio/paquete; máximo un diagnóstico por orden)
+- [x] Primera etapa: autorizar diagnósticos mediante flujo de plazo global y captura obligatoria de servicio/paquete
+- [x] Primera etapa: mostrar fecha estimada o pendiente de autorización en detalle y PDF de la orden
+- [x] Primera etapa: crear pruebas automatizadas para validaciones, cálculo de días hábiles y autorización
+- [x] Corregir que una orden autorizada desde diagnóstico permita agregar partidas posteriores
+- [x] Completar pruebas automatizadas de autorización de diagnóstico y validación de clientes
+- [x] Corregir autorización de diagnóstico para eliminar automáticamente la partida bonificada
+- [x] Corregir carga intermitente de detalle y partidas al navegar después de crear una orden
+- [x] Cotizaciones: crear tablas para cotizaciones y partidas con consecutivo propio CT-
+- [x] Cotizaciones: crear backend para listar, crear, consultar y autorizar cotizaciones
+- [x] Cotizaciones: convertir una cotización autorizada en Orden de Servicio con plazo global
+- [x] Cotizaciones: reutilizar reglas de partidas (servicio/paquete requerido; producto como complemento)
+- [x] Cotizaciones: crear pantalla de listado, alta, detalle y navegación en el sidebar
+- [x] Cotizaciones: crear pruebas automatizadas de consecutivo, reglas y conversión a orden
+- [x] Cotizaciones: probar consecutivo CT- y conversión exitosa con marcación de cotización convertida
+- [x] Cotizaciones: probar endpoint quotes.convert con éxito y con error por falta de plazo
+- [x] Cotizaciones: separar filtros de autorizadas y no autorizadas, con no autorizadas por defecto
+- [x] Órdenes: reemplazar filtros de cotización/autorización por filtro de diagnósticos pendientes
+- [x] Diagnósticos: crear cotización vinculada desde la OS con servicios, productos y paquetes
+- [x] Diagnósticos: enlazar la cotización creada con la orden y conservar trazabilidad en ambos detalles
+- [x] Diagnósticos: permitir autorizar desde Cotización o desde OS solicitando solo el plazo cuando las partidas ya existan
+- [x] Diagnósticos: cubrir con pruebas el flujo de cotización vinculada y autorización
+- [x] Corregir el cero residual en la tarjeta de fecha estimada de órdenes no autorizadas
+- [x] Restaurar Cotizar/Cotizado para órdenes no diagnósticas sin interferir con el flujo de diagnóstico vinculado
+- [x] Revalidar visualmente las acciones de órdenes normales y diagnósticas
+- [x] Cotizaciones: generar PDF imprimible con cliente, equipo, partidas, total y referencia de la orden vinculada
+- [x] Cotizaciones: agregar botón de imprimir y prueba de la generación de PDF
+- [x] Reportes: agregar pestaña de Cotizaciones con filtro de fechas compartido
+- [x] Reportes: mostrar relación, totales y listado de cotizaciones autorizadas y no autorizadas
+- [x] Reportes: crear prueba del reporte de Cotizaciones por rango de fechas
+- [x] Corregir carga de datos reales en el reporte de Cotizaciones
+- [x] Simplificar listado de Cotizaciones eliminando filtro adicional por estatus
+- [x] Listados: agregar filtro de fecha por mes o intervalo en Órdenes
+- [x] Listados: agregar filtro de fecha por mes o intervalo en Cotizaciones
+- [x] Listados: agregar filtro de fecha por mes o intervalo en Garantías
+- [x] Listados: cubrir filtros de fecha de Órdenes y Garantías con pruebas automatizadas
+- [x] Limpiar las órdenes de prueba OS-0112 a OS-0115 y las cotizaciones CT-0001/CT-0002, permitiendo reutilizar los siguientes folios
